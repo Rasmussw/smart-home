@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Virtual Smart Home</title>
+</head>
+<body>
+    <h1>Virtual Smart Home</h1>
+
+    <h2>Lys</h2>
+    <p>Stue lampe: {{ 'ON' if devices.stue_lampe else 'OFF' }}</p>
+    <a href="/toggle/stue_lampe">Tænd/Sluk</a>
+
+    <h2>Sensorer</h2>
+    <p>Bevægelses-sensor: {{ 'BEVÆGELSE' if devices.bevaegelses_sensor else 'INGEN' }}</p>
+    <p>Temperatur: {{ devices.temperatur_sensor }}°C</p>
+
+    <form action="/set_temp" method="post">
+        <input type="number" name="temperature" value="{{ devices.temperatur_sensor }}">
+        <input type="submit" value="Sæt temperatur">
+    </form>
+</body>
+</html>
